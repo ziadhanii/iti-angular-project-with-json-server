@@ -1,0 +1,165 @@
+<div
+  class="banner-slider position-relative w-100 overflow-hidden"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+>
+  @if (banners.length > 0) {
+    <div class="slides-container position-relative w-100">
+      @for (banner of banners; track trackByIndex($index)) {
+        <div
+          class="slide position-absolute top-0 start-0 w-100 h-100"
+          [class.active]="$index === currentIndex()"
+          [style]="banner.image ? 'background-image: url(' + banner.image + ')' : ''"
+          [style.background]="!banner.image ? banner.gradient : ''"
+        >
+          <div class="slide-overlay position-absolute inset-0"></div>
+
+          <div
+            class="slide-content position-relative container h-100 d-flex align-items-center"
+            style="z-index: 3"
+          >
+            <div class="row align-items-center min-vh-banner w-100">
+              <div class="col-lg-7">
+                <div class="content-inner">
+                  <span
+                    class="badge bg-white bg-opacity-25 border border-white border-opacity-25 text-white px-3 py-2 rounded-pill text-uppercase tracking-wider mb-4 d-inline-flex align-items-center"
+                    class="text-xs"
+                  >
+                    <i class="fas fa-bolt me-2 text-warning"></i>New Collection
+                  </span>
+                  <h1
+                    class="display-3 fw-bold text-white mb-3 text-shadow"
+                    style="line-height: 1.15"
+                  >
+                    {{ banner.title }}
+                  </h1>
+                  <p
+                    class="lead text-white text-opacity-75 mb-4"
+                    style="max-width: 480px; line-height: 1.7"
+                  >
+                    {{ banner.subtitle }}
+                  </p>
+                  @if (banner.ctaText && banner.ctaLink) {
+                    <a
+                      [routerLink]="banner.ctaLink"
+                      class="btn btn-light text-primary px-4 py-2.5 rounded-pill fw-bold me-3 shadow"
+                    >
+                      {{ banner.ctaText }}
+                      <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                  }
+                  <a
+                    routerLink="/products"
+                    class="btn btn-outline-light px-4 py-2.5 rounded-pill fw-semibold"
+                  >
+                    Browse All
+                  </a>
+                </div>
+              </div>
+              <div class="col-lg-5 d-none d-lg-flex justify-content-end">
+                <div class="slide-decoration">
+                  <div class="deco-circle circle-1"></div>
+                  <div class="deco-circle circle-2"></div>
+                  <div class="deco-circle circle-3"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (banners.length > 1) {
+      <button
+        class="position-absolute top-50 translate-middle-y btn btn-light bg-opacity-20 text-white rounded-circle d-flex align-items-center justify-content-center nav-arrow-btn"
+        style="
+          width: 50px;
+          height: 50px;
+          left: 24px;
+          z-index: 10;
+          border: 1px solid rgba(255, 255, 255, 0.3);
+        "
+        (click)="prev()"
+        aria-label="Previous slide"
+      >
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button
+        class="position-absolute top-50 translate-middle-y btn btn-light bg-opacity-20 text-white rounded-circle d-flex align-items-center justify-content-center nav-arrow-btn"
+        style="
+          width: 50px;
+          height: 50px;
+          right: 24px;
+          z-index: 10;
+          border: 1px solid rgba(255, 255, 255, 0.3);
+        "
+        (click)="next()"
+        aria-label="Next slide"
+      >
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <div
+        class="position-absolute bottom-0 start-50 translate-middle-x mb-4 d-flex gap-2 align-items-center"
+        style="z-index: 10"
+      >
+        @for (banner of banners; track trackByIndex($index)) {
+          <button
+            class="btn p-0 border-0 rounded-pill bg-white"
+            [class.active]="$index === currentIndex()"
+            style="height: 10px; opacity: 0.5; transition: all 0.3s ease"
+            [style.width]="$index === currentIndex() ? '30px' : '10px'"
+            [style.opacity]="$index === currentIndex() ? '1' : '0.5'"
+            (click)="goToSlide($index)"
+            [attr.aria-label]="'Go to slide ' + ($index + 1)"
+          ></button>
+        }
+      </div>
+
+      <div
+        class="position-absolute bottom-0 end-0 m-4 d-flex align-items-center gap-1 text-white text-opacity-75 small fw-semibold"
+        style="z-index: 10"
+      >
+        <span class="fs-5 fw-extrabold text-white">{{ currentIndex() + 1 }}</span>
+        <span class="opacity-50">/</span>
+        <span>{{ banners.length }}</span>
+      </div>
+    }
+  } @else {
+    <div class="slide fallback-slide position-absolute top-0 start-0 w-100 h-100 active">
+      <div class="slide-overlay position-absolute inset-0"></div>
+      <div
+        class="slide-content position-relative container h-100 d-flex align-items-center"
+        style="z-index: 3"
+      >
+        <div class="row align-items-center min-vh-banner w-100">
+          <div class="col-lg-7">
+            <div class="content-inner">
+              <span
+                class="badge bg-white bg-opacity-25 border border-white border-opacity-25 text-white px-3 py-2 rounded-pill text-uppercase tracking-wider mb-4 d-inline-flex align-items-center"
+                style="font-size: 0.75rem; letter-spacing: 1px"
+              >
+                <i class="fas fa-bolt me-2 text-warning"></i>Special Deals
+              </span>
+              <h1 class="display-3 fw-bold text-white mb-3 text-shadow" style="line-height: 1.15">
+                Discover Amazing Products
+              </h1>
+              <p
+                class="lead text-white text-opacity-75 mb-4"
+                style="max-width: 480px; line-height: 1.7"
+              >
+                Shop the latest trends with unbeatable prices
+              </p>
+              <a
+                routerLink="/products"
+                class="btn btn-light text-primary px-4 py-2.5 rounded-pill fw-bold shadow"
+              >
+                Shop Now <i class="fas fa-arrow-right ms-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>
