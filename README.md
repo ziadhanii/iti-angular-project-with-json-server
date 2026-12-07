@@ -1,59 +1,62 @@
-# Ecommerce
+# ShopWave — E-Commerce Web Application
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.9.
+ShopWave is a multi-role e-commerce web application built with **Angular 21** and backed by **JSON Server** as a mock REST API. It provides a customer storefront along with dedicated **Seller** and **Admin** dashboards, role-based route guards, and HTTP interceptors.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Customer Storefront:** Home page with banner slider, product catalog & product details, wishlist, shopping cart, checkout, order history/details, and user profile.
+- **Authentication:** Login, registration, and email confirmation routes with role-based access control (`authGuard`, `guestGuard`, `sellerGuard`, `adminGuard`).
+- **Seller Portal:** Seller dashboard, product management, and inventory management.
+- **Admin Portal:** Admin dashboard and management views for users, products, categories, orders, and banners.
+- **HTTP Pipeline:** Auth, error-handling, and loading-spinner interceptors with toast notifications.
 
-```bash
-ng serve
+## Technologies Used
+
+- **Angular 21** (`@angular/core` 21.2.11, `@angular/router`, `@angular/forms`, `@angular/animations`, Angular CLI 21.2.9)
+- **TypeScript** (`~5.9.2`) & **RxJS** (`~7.8.0`)
+- **Bootstrap** (`^5.3.8`) & **Font Awesome** (`^7.2.0`)
+- **SCSS**
+- **ngx-toastr** (`^20.0.5`)
+- **JSON Server** (`^0.17.4`) with `db.json`
+- **Vitest** (`^4.0.8`) & **jsdom** (`^27.1.0`)
+
+## Project Structure
+
+```text
+├── db.json                 # JSON Server mock database (users, sellers, categories, products, cart, wishlist, orders, payments, banners, reviews)
+├── angular.json            # Angular CLI workspace configuration
+├── package.json            # Dependencies and npm scripts
+└── src/
+    ├── app/                # Root component, appConfig, and lazy-loaded routes
+    ├── core/               # Route guards, HTTP interceptors, and API services
+    ├── environments/       # Environment config (apiUrl: http://localhost:2000)
+    ├── features/           # Feature pages (home, products, cart, checkout, orders, wishlist, profile, auth, seller, admin, not-found)
+    ├── layouts/            # Layouts for main storefront, auth, seller, and admin
+    ├── models/             # TypeScript models (user, seller, category, product, cart, wishlist, order, payment)
+    └── shared/             # Shared components (navbar, footer, product-card, star-rating, loading-spinner)
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Getting Started
 
-## Code scaffolding
+1. **Install dependencies:**
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+   ```bash
+   npm install
+   ```
 
-```bash
-ng generate component component-name
-```
+2. **Start the JSON Server mock API** (runs on `http://localhost:2000`):
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+   ```bash
+   npm run server
+   ```
 
-```bash
-ng generate --help
-```
+3. **Start the Angular development server** (runs on `http://localhost:4200/`):
 
-## Building
+   ```bash
+   npm start
+   ```
 
-To build the project run:
+### Additional Scripts
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `npm run build` — Build the application for production into `dist/`
+- `npm test` — Run unit tests with Vitest via `ng test`
