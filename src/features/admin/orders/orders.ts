@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, computed } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CurrencyPipe, DatePipe, TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
 import { forkJoin } from 'rxjs';
@@ -10,6 +10,7 @@ import { User } from '../../../models/user.model';
 
 @Component({
   selector: 'app-admin-orders',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CurrencyPipe, DatePipe, TitleCasePipe, UpperCasePipe],
   templateUrl: './orders.html',
   styleUrl: './orders.scss',

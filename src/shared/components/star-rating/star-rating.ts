@@ -1,7 +1,8 @@
-import { Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
 @Component({
   selector: 'app-star-rating',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [],
   templateUrl: './star-rating.html',
   styleUrl: './star-rating.scss'

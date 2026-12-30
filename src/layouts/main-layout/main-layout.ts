@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { CartService } from '../../core/services/cart.service';
@@ -9,6 +9,7 @@ import { LoadingSpinner } from '../../shared/components/loading-spinner/loading-
 
 @Component({
   selector: 'app-main-layout',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterOutlet, Navbar, Footer, LoadingSpinner],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.scss'

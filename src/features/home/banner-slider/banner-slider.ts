@@ -1,17 +1,10 @@
-import {
-  Component,
-  input,
-  OnInit,
-  OnDestroy,
-  signal,
-  computed,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Banner } from '../../../models/seller.model';
 
 @Component({
   selector: 'app-banner-slider',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink],
   templateUrl: './banner-slider.html',
   styleUrl: './banner-slider.scss',

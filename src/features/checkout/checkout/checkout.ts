@@ -1,10 +1,4 @@
-import {
-  Component,
-  OnInit,
-  inject,
-  signal,
-  computed,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import {
@@ -38,6 +32,7 @@ export interface CartItemWithProduct extends CartItem {
 
 @Component({
   selector: 'app-checkout',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, ReactiveFormsModule, CurrencyPipe],
   templateUrl: './checkout.html',
   styleUrl: './checkout.scss',

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, computed } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
@@ -17,6 +17,7 @@ export interface WishlistItemWithProduct extends WishlistItem {
 
 @Component({
   selector: 'app-wishlist',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, CurrencyPipe],
   templateUrl: './wishlist.html',
   styleUrl: './wishlist.scss',

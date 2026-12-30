@@ -1,6 +1,4 @@
-import {
-  Component, OnInit, inject, signal, computed, effect, DestroyRef
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, effect, inject, signal } from '@angular/core';
 import { CurrencyPipe, NgTemplateOutlet } from '@angular/common';
 import { RouterLink, ActivatedRoute, Router } from '@angular/router';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup } from '@angular/forms';
@@ -17,6 +15,7 @@ import { ProductCard } from '../../../shared/components/product-card/product-car
 
 @Component({
   selector: 'app-product-list',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, FormsModule, ReactiveFormsModule, ProductCard, CurrencyPipe, NgTemplateOutlet],
   templateUrl: './product-list.html',
   styleUrl: './product-list.scss'

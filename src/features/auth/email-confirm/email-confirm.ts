@@ -1,10 +1,11 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-email-confirm',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [],
   templateUrl: './email-confirm.html',
   styleUrl: './email-confirm.scss',

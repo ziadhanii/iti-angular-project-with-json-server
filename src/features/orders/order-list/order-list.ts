@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { TitleCasePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -11,6 +11,7 @@ type FilterType = 'all' | 'active' | 'delivered' | 'cancelled';
 
 @Component({
   selector: 'app-order-list',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, TitleCasePipe],
   templateUrl: './order-list.html',
   styleUrls: ['./order-list.scss'],

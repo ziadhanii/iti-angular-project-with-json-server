@@ -1,9 +1,4 @@
-import {
-  Component,
-  OnInit,
-  signal,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { forkJoin } from 'rxjs';
@@ -22,6 +17,7 @@ import { BannerSlider } from '../banner-slider/banner-slider';
 
 @Component({
   selector: 'app-home',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink,
     ReactiveFormsModule,
     ProductCard,

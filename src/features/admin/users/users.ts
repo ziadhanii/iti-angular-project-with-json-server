@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, computed } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
@@ -7,6 +7,7 @@ import { User, UserRole, UserStatus } from '../../../models/user.model';
 
 @Component({
   selector: 'app-admin-users',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, DatePipe],
   templateUrl: './users.html',
   styleUrl: './users.scss'
