@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { LoadingSpinner } from '../../shared/components/loading-spinner/loading-spinner';
@@ -10,7 +10,7 @@ import { LoadingSpinner } from '../../shared/components/loading-spinner/loading-
   styleUrl: './seller-layout.scss'
 })
 export class SellerLayout {
-  authService = inject(AuthService);
-  get user() { return this.authService.currentUser(); }
+  readonly authService = inject(AuthService);
+  readonly user = computed(() => this.authService.currentUser());
   logout() { this.authService.logout(); }
 }

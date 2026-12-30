@@ -7,11 +7,11 @@
         <i class="fas fa-store me-2 text-white"></i>Seller Hub
       </a>
     </div>
-    @if (user) {
+    @if (user(); as currentUser) {
       <div class="sidebar-user d-flex align-items-center gap-2 px-3 py-3 border-bottom border-white border-opacity-10">
-        <img [src]="user.avatar" [alt]="user.name" class="avatar-sm rounded-circle border border-2 border-white border-opacity-50 flex-shrink-0" />
+        <img [src]="currentUser.avatar" [alt]="currentUser.name" class="avatar-sm rounded-circle border border-2 border-white border-opacity-50 flex-shrink-0" />
         <div class="min-w-0">
-          <div class="fw-bold text-white small text-truncate">{{ user.name }}</div>
+          <div class="fw-bold text-white small text-truncate">{{ currentUser.name }}</div>
           <div class="badge bg-white bg-opacity-20 text-white small">Seller</div>
         </div>
       </div>
@@ -41,8 +41,8 @@
       <span class="fw-semibold text-muted">Seller Dashboard</span>
       <div class="ms-auto d-flex align-items-center gap-3">
         <a routerLink="/home" class="btn btn-sm btn-outline-secondary">View Store</a>
-        @if (user) { 
-          <img [src]="user.avatar" class="avatar-sm rounded-circle border border-2 border-success" [alt]="user.name" /> 
+        @if (user(); as currentUser) {
+          <img [src]="currentUser.avatar" class="avatar-sm rounded-circle border border-2 border-success" [alt]="currentUser.name" />
         }
       </div>
     </header>

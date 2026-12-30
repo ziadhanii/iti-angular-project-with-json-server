@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { LoadingSpinner } from '../../shared/components/loading-spinner/loading-spinner';
@@ -10,10 +10,10 @@ import { LoadingSpinner } from '../../shared/components/loading-spinner/loading-
   styleUrl: './admin-layout.scss'
 })
 export class AdminLayout {
-  authService = inject(AuthService);
-  sidebarCollapsed = false;
+  readonly authService = inject(AuthService);
+  readonly sidebarCollapsed = signal(false);
 
-  user = this.authService.currentUser;
-  toggleSidebar() { this.sidebarCollapsed = !this.sidebarCollapsed; }
+  readonly user = this.authService.currentUser;
+  toggleSidebar() { this.sidebarCollapsed.update((collapsed) => !collapsed); }
   logout() { this.authService.logout(); }
 }
