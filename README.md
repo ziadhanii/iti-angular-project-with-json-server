@@ -1,5 +1,7 @@
 # ShopWave — E-Commerce Web Application
 
+**Live demo:** https://ziadhanii.github.io/iti-angular-project-with-json-server/
+
 ShopWave is a multi-role e-commerce web application built with **Angular 21** and backed by **JSON Server** as a mock REST API. It provides a customer storefront along with dedicated **Seller** and **Admin** dashboards, role-based route guards, and HTTP interceptors.
 
 ## Features
