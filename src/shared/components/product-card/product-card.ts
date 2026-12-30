@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, inject } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -16,8 +16,8 @@ import { StarRating } from '../star-rating/star-rating';
   styleUrl: './product-card.scss'
 })
 export class ProductCard {
-  @Input() product!: Product;
-  @Input() showActions = true;
+  readonly product = input.required<Product>();
+  readonly showActions = input(true);
 
   private cartService = inject(CartService);
   private wishlistService = inject(WishlistService);
@@ -25,15 +25,16 @@ export class ProductCard {
   private toastr = inject(ToastrService);
 
   get discountedPrice(): number {
-    return this.product.price * (1 - this.product.discountPercentage / 100);
+    const product = this.product();
+    return product.price * (1 - product.discountPercentage / 100);
   }
 
   get isInWishlist(): boolean {
-    return this.wishlistService.isInWishlist(this.product.id);
+    return this.wishlistService.isInWishlist(this.product().id);
   }
 
   get isInCart(): boolean {
-    return this.cartService.isInCart(this.product.id);
+    return this.cartService.isInCart(this.product().id);
   }
 
   addToCart(event: Event): void {
@@ -41,8 +42,8 @@ export class ProductCard {
     event.preventDefault();
     const user = this.authService.currentUser();
     if (!user) { this.toastr.warning('Please login to add items to cart', 'Login Required'); return; }
-    this.cartService.addToCart(user.id, this.product.id).subscribe({
-      next: () => this.toastr.success(`${this.product.title} added to cart!`, 'Cart Updated'),
+    this.cartService.addToCart(user.id, this.product().id).subscribe({
+      next: () => this.toastr.success(`${this.product().title} added to cart!`, 'Cart Updated'),
       error: () => {}
     });
   }
@@ -52,14 +53,14 @@ export class ProductCard {
     event.preventDefault();
     const user = this.authService.currentUser();
     if (!user) { this.toastr.warning('Please login to save items', 'Login Required'); return; }
-    const wishItem = this.wishlistService.getWishlistItem(this.product.id);
+    const wishItem = this.wishlistService.getWishlistItem(this.product().id);
     if (wishItem) {
       this.wishlistService.removeFromWishlist(wishItem.id).subscribe({
         next: () => this.toastr.info('Removed from wishlist', 'Wishlist'),
         error: () => {}
       });
     } else {
-      this.wishlistService.addToWishlist(user.id, this.product.id).subscribe({
+      this.wishlistService.addToWishlist(user.id, this.product().id).subscribe({
         next: () => this.toastr.success('Added to wishlist!', 'Wishlist'),
         error: () => {}
       });

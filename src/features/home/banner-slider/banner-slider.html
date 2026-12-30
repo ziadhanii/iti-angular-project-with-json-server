@@ -3,9 +3,9 @@
   (mouseenter)="onMouseEnter()"
   (mouseleave)="onMouseLeave()"
 >
-  @if (banners.length > 0) {
+  @if (banners().length > 0) {
     <div class="slides-container position-relative w-100">
-      @for (banner of banners; track trackByIndex($index)) {
+      @for (banner of banners(); track trackByIndex($index)) {
         <div
           class="slide position-absolute top-0 start-0 w-100 h-100"
           [class.active]="$index === currentIndex()"
@@ -69,7 +69,7 @@
       }
     </div>
 
-    @if (banners.length > 1) {
+    @if (banners().length > 1) {
       <button
         class="position-absolute top-50 translate-middle-y btn btn-light bg-opacity-20 text-white rounded-circle d-flex align-items-center justify-content-center nav-arrow-btn"
         style="
@@ -103,7 +103,7 @@
         class="position-absolute bottom-0 start-50 translate-middle-x mb-4 d-flex gap-2 align-items-center"
         style="z-index: 10"
       >
-        @for (banner of banners; track trackByIndex($index)) {
+        @for (banner of banners(); track trackByIndex($index)) {
           <button
             class="btn p-0 border-0 rounded-pill bg-white"
             [class.active]="$index === currentIndex()"
@@ -122,7 +122,7 @@
       >
         <span class="fs-5 fw-extrabold text-white">{{ currentIndex() + 1 }}</span>
         <span class="opacity-50">/</span>
-        <span>{{ banners.length }}</span>
+        <span>{{ banners().length }}</span>
       </div>
     }
   } @else {

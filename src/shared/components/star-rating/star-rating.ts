@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -9,15 +9,16 @@ import { CommonModule } from '@angular/common';
   styleUrl: './star-rating.scss'
 })
 export class StarRating {
-  @Input() rating = 0;
-  @Input() maxStars = 5;
-  @Input() showCount = false;
-  @Input() count = 0;
+  readonly rating = input(0);
+  readonly maxStars = input(5);
+  readonly showCount = input(false);
+  readonly count = input(0);
 
-  get stars(): { filled: boolean; half: boolean }[] {
-    return Array.from({ length: this.maxStars }, (_, i) => ({
-      filled: i < Math.floor(this.rating),
-      half: i === Math.floor(this.rating) && this.rating % 1 >= 0.5
+  readonly stars = computed<{ filled: boolean; half: boolean }[]>(() => {
+    const rating = this.rating();
+    return Array.from({ length: this.maxStars() }, (_, i) => ({
+      filled: i < Math.floor(rating),
+      half: i === Math.floor(rating) && rating % 1 >= 0.5
     }));
-  }
+  });
 }

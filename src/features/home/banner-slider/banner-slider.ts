@@ -1,6 +1,6 @@
 import {
   Component,
-  Input,
+  input,
   OnInit,
   OnDestroy,
   signal,
@@ -19,7 +19,7 @@ import { Banner } from '../../../models/seller.model';
   styleUrl: './banner-slider.scss',
 })
 export class BannerSlider implements OnInit, OnDestroy {
-  @Input() banners: Banner[] = [];
+  readonly banners = input<Banner[]>([]);
 
   currentIndex = signal(0);
   isTransitioning = signal(false);
@@ -27,10 +27,10 @@ export class BannerSlider implements OnInit, OnDestroy {
   private intervalId: ReturnType<typeof setInterval> | null = null;
   private readonly AUTO_PLAY_INTERVAL = 4000;
 
-  currentBanner = computed(() => this.banners[this.currentIndex()] ?? null);
+  currentBanner = computed(() => this.banners()[this.currentIndex()] ?? null);
 
   ngOnInit(): void {
-    if (this.banners.length > 1) {
+    if (this.banners().length > 1) {
       this.startAutoPlay();
     }
   }
@@ -55,7 +55,7 @@ export class BannerSlider implements OnInit, OnDestroy {
   next(): void {
     if (this.isTransitioning()) return;
     this.isTransitioning.set(true);
-    this.currentIndex.update((i) => (i + 1) % this.banners.length);
+    this.currentIndex.update((i) => (i + 1) % this.banners().length);
     setTimeout(() => this.isTransitioning.set(false), 600);
   }
 
@@ -63,7 +63,7 @@ export class BannerSlider implements OnInit, OnDestroy {
     if (this.isTransitioning()) return;
     this.isTransitioning.set(true);
     this.currentIndex.update((i) =>
-      i === 0 ? this.banners.length - 1 : i - 1
+      i === 0 ? this.banners().length - 1 : i - 1
     );
     setTimeout(() => this.isTransitioning.set(false), 600);
   }
@@ -82,7 +82,7 @@ export class BannerSlider implements OnInit, OnDestroy {
   }
 
   onMouseLeave(): void {
-    if (this.banners.length > 1) {
+    if (this.banners().length > 1) {
       this.startAutoPlay();
     }
   }
