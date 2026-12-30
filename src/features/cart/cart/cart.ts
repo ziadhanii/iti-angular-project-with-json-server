@@ -6,7 +6,7 @@ import {
   computed,
   effect,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { forkJoin, of } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
@@ -23,8 +23,7 @@ export interface CartItemWithProduct extends CartItem {
 
 @Component({
   selector: 'app-cart',
-  standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink, DecimalPipe],
   templateUrl: './cart.html',
   styleUrl: './cart.scss',
 })

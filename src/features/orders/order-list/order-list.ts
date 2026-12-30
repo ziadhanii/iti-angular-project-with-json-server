@@ -1,5 +1,5 @@
 import { Component, inject, signal, computed, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { TitleCasePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 
@@ -11,8 +11,7 @@ type FilterType = 'all' | 'active' | 'delivered' | 'cancelled';
 
 @Component({
   selector: 'app-order-list',
-  standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink, TitleCasePipe],
   templateUrl: './order-list.html',
   styleUrls: ['./order-list.scss'],
 })

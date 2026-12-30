@@ -4,7 +4,6 @@ import {
   signal,
   inject,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { forkJoin } from 'rxjs';
@@ -23,14 +22,10 @@ import { BannerSlider } from '../banner-slider/banner-slider';
 
 @Component({
   selector: 'app-home',
-  standalone: true,
-  imports: [
-    CommonModule,
-    RouterLink,
+  imports: [RouterLink,
     ReactiveFormsModule,
     ProductCard,
-    BannerSlider,
-  ],
+    BannerSlider],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

@@ -1,13 +1,11 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-email-confirm',
-  standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './email-confirm.html',
   styleUrl: './email-confirm.scss',
 })

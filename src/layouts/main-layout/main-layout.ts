@@ -9,7 +9,6 @@ import { LoadingSpinner } from '../../shared/components/loading-spinner/loading-
 
 @Component({
   selector: 'app-main-layout',
-  standalone: true,
   imports: [RouterOutlet, Navbar, Footer, LoadingSpinner],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.scss'

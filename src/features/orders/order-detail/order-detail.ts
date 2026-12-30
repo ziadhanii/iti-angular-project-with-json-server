@@ -1,5 +1,5 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CurrencyPipe, NgClass, UpperCasePipe } from '@angular/common';
 import { RouterLink, ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 
@@ -15,8 +15,7 @@ interface TimelineStep {
 
 @Component({
   selector: 'app-order-detail',
-  standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink, CurrencyPipe, NgClass, UpperCasePipe],
   templateUrl: './order-detail.html',
   styleUrl: './order-detail.scss'
 })

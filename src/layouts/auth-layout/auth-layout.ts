@@ -4,7 +4,6 @@ import { LoadingSpinner } from '../../shared/components/loading-spinner/loading-
 
 @Component({
   selector: 'app-auth-layout',
-  standalone: true,
   imports: [RouterOutlet, LoadingSpinner],
   templateUrl: './auth-layout.html',
   styleUrl: './auth-layout.scss'

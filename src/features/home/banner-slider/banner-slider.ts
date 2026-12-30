@@ -7,14 +7,12 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Banner } from '../../../models/seller.model';
 
 @Component({
   selector: 'app-banner-slider',
-  standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink],
   templateUrl: './banner-slider.html',
   styleUrl: './banner-slider.scss',
 })

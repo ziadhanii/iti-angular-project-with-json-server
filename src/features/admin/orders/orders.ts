@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
-import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
+import { CurrencyPipe, DatePipe, TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
 import { forkJoin } from 'rxjs';
 
@@ -10,8 +10,7 @@ import { User } from '../../../models/user.model';
 
 @Component({
   selector: 'app-admin-orders',
-  standalone: true,
-  imports: [CommonModule, CurrencyPipe, DatePipe],
+  imports: [CurrencyPipe, DatePipe, TitleCasePipe, UpperCasePipe],
   templateUrl: './orders.html',
   styleUrl: './orders.scss',
 })

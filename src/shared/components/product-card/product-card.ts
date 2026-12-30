@@ -1,5 +1,5 @@
 import { Component, inject, input } from '@angular/core';
-import { CommonModule, CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Product } from '../../../models/product.model';
@@ -10,8 +10,7 @@ import { StarRating } from '../star-rating/star-rating';
 
 @Component({
   selector: 'app-product-card',
-  standalone: true,
-  imports: [CommonModule, RouterLink, CurrencyPipe, StarRating],
+  imports: [RouterLink, CurrencyPipe, StarRating, DecimalPipe],
   templateUrl: './product-card.html',
   styleUrl: './product-card.scss'
 })

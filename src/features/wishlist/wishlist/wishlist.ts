@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
-import { CommonModule, CurrencyPipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
@@ -17,8 +17,7 @@ export interface WishlistItemWithProduct extends WishlistItem {
 
 @Component({
   selector: 'app-wishlist',
-  standalone: true,
-  imports: [CommonModule, RouterLink, CurrencyPipe],
+  imports: [RouterLink, CurrencyPipe],
   templateUrl: './wishlist.html',
   styleUrl: './wishlist.scss',
 })

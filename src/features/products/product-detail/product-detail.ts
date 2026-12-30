@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
-import { CommonModule, CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { RouterLink, ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
@@ -17,8 +17,7 @@ import { ProductCard } from '../../../shared/components/product-card/product-car
 
 @Component({
   selector: 'app-product-detail',
-  standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule, CurrencyPipe, StarRating, ProductCard],
+  imports: [RouterLink, FormsModule, CurrencyPipe, StarRating, ProductCard, DatePipe],
   templateUrl: './product-detail.html',
   styleUrl: './product-detail.scss'
 })

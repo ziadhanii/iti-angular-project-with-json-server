@@ -1,5 +1,4 @@
 import { Component, inject, signal, HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -8,8 +7,7 @@ import { CartService } from '../../../core/services/cart.service';
 
 @Component({
   selector: 'app-navbar',
-  standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, FormsModule],
+  imports: [RouterLink, RouterLinkActive, FormsModule],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss'
 })

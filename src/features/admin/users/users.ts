@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { UserService } from '../../../core/services/user.service';
@@ -7,8 +7,7 @@ import { User, UserRole, UserStatus } from '../../../models/user.model';
 
 @Component({
   selector: 'app-admin-users',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule, DatePipe],
   templateUrl: './users.html',
   styleUrl: './users.scss'
 })

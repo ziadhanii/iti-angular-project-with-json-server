@@ -1,10 +1,8 @@
 import { Component, computed, input } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-star-rating',
-  standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './star-rating.html',
   styleUrl: './star-rating.scss'
 })

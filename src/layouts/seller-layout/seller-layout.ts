@@ -5,7 +5,6 @@ import { LoadingSpinner } from '../../shared/components/loading-spinner/loading-
 
 @Component({
   selector: 'app-seller-layout',
-  standalone: true,
   imports: [RouterOutlet, RouterLink, RouterLinkActive, LoadingSpinner],
   templateUrl: './seller-layout.html',
   styleUrl: './seller-layout.scss'

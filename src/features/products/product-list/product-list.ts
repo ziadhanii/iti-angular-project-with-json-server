@@ -1,7 +1,7 @@
 import {
   Component, OnInit, inject, signal, computed, effect, DestroyRef
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CurrencyPipe, NgTemplateOutlet } from '@angular/common';
 import { RouterLink, ActivatedRoute, Router } from '@angular/router';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -17,8 +17,7 @@ import { ProductCard } from '../../../shared/components/product-card/product-car
 
 @Component({
   selector: 'app-product-list',
-  standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule, ReactiveFormsModule, ProductCard],
+  imports: [RouterLink, FormsModule, ReactiveFormsModule, ProductCard, CurrencyPipe, NgTemplateOutlet],
   templateUrl: './product-list.html',
   styleUrl: './product-list.scss'
 })

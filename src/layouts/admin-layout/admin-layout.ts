@@ -5,7 +5,6 @@ import { LoadingSpinner } from '../../shared/components/loading-spinner/loading-
 
 @Component({
   selector: 'app-admin-layout',
-  standalone: true,
   imports: [RouterOutlet, RouterLink, RouterLinkActive, LoadingSpinner],
   templateUrl: './admin-layout.html',
   styleUrl: './admin-layout.scss'

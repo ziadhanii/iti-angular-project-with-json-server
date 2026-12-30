@@ -5,7 +5,7 @@ import {
   signal,
   computed,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import {
   FormBuilder,
@@ -38,8 +38,7 @@ export interface CartItemWithProduct extends CartItem {
 
 @Component({
   selector: 'app-checkout',
-  standalone: true,
-  imports: [CommonModule, RouterLink, ReactiveFormsModule],
+  imports: [RouterLink, ReactiveFormsModule, CurrencyPipe],
   templateUrl: './checkout.html',
   styleUrl: './checkout.scss',
 })
